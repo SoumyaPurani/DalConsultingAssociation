@@ -1,0 +1,40 @@
+{
+  "name": "dca-strapi",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A Strapi application",
+  "scripts": {
+    "build": "strapi build",
+    "deploy": "npm run build && npm run start",
+    "develop": "dotenv -e .env.local strapi develop",
+    "start": "dotenv -e .env strapi start",
+    "strapi": "strapi"
+  },
+  "dependencies": {
+    "@strapi/plugin-cloud": "^5.0.3",
+    "@strapi/plugin-users-permissions": "^5.0.3",
+    "@strapi/strapi": "^5.4.1",
+    "axios": "^1.7.7",
+    "better-sqlite3": "9.4.3",
+    "node-fetch": "^3.3.2",
+    "pg": "^8.13.1",
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0",
+    "react-router-dom": "^6.0.0",
+    "resend": "^4.1.2",
+    "strapi-provider-email-resend": "^1.0.4",
+    "strapi-provider-upload-supabase": "^1.0.0",
+    "styled-components": "^6.0.0",
+    "strapi-plugin-meilisearch": "^0.13.1"
+  },
+  "devDependencies": {
+    "dotenv-cli": "^7.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0 <=20.x.x",
+    "npm": ">=6.0.0"
+  },
+  "strapi": {
+    "uuid": "a81dd47c-d4e0-4e70-95d2-f9ad5f9c4cd0"
+  }
+}

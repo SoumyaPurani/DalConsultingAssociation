@@ -1,0 +1,11 @@
+# Node.js dependencies
+node_modules/
+**/node_modules/
+
+# Mac
+.DS_Store
+
+# Windows
+Thumbs.db
+
+env

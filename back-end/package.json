@@ -1,0 +1,19 @@
+{
+  "name": "dca-back-end",
+  "version": "1.0.0",
+  "description": "dca back end",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://git.cs.dal.ca/courses/csci-x691/dal-consulting-association.git"
+  },
+  "author": "DCA X691",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.21.0",
+    "yarn": "^1.22.22"
+  }
+}

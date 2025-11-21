@@ -1,0 +1,70 @@
+module.exports = [
+  'strapi::logger',
+  'strapi::errors',
+  {
+    name: 'strapi::security',
+    config: {
+      contentSecurityPolicy: {
+        useDefaults: true,
+        directives: {
+          'connect-src': [
+            "'self'",
+            'http:',
+            'https:',
+            'http://localhost:1337',
+            'http://localhost:7700',
+            'http://meilisearch:7700',
+            'https://dca-jypz.onrender.com',
+            'https://www.dalhousieconsultingassociation.ca',
+          ],
+          'img-src': [
+            "'self'",
+            'data:',
+            'blob:',
+            'http://localhost:1337',
+            'https://dca-jypz.onrender.com',
+            'https://www.dalhousieconsultingassociation.ca',
+            'https://ljczwieuoxinvnotodfm.supabase.co', // Supabase URL
+          ],
+          'media-src': [
+            "'self'",
+            'data:',
+            'blob:',
+            'http://localhost:1337',
+            'https://dca-jypz.onrender.com',
+            'https://www.dalhousieconsultingassociation.ca',
+            'https://ljczwieuoxinvnotodfm.supabase.co', // Supabase URL
+          ],
+          'default-src': ["'self'", 'blob:'],
+          'frame-src': ["'self'"],
+          'script-src': ["'self'", "'unsafe-inline'", "'unsafe-eval'"],
+          'style-src': ["'self'", "'unsafe-inline'"],
+          'object-src': ["'none'"],
+          'worker-src': ["'self'", 'blob:'],
+          'base-uri': ["'self'"],
+          'form-action': ["'self'"],
+          'frame-ancestors': ["'self'"],
+          'font-src': ["'self'", 'data:', 'https:'],
+        },
+      },
+    },
+  },
+  {
+    name: 'strapi::cors',
+    config: {
+      origin: ['http://localhost:1337', 'http://localhost:3000', 'http://localhost:7700', '*'],
+      methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS', 'PATCH'],
+      headers: ['Content-Type', 'Authorization', 'Origin', 'Accept'],
+      allowedHeaders: ['Content-Type', 'Authorization', 'Origin', 'Accept'],
+      exposedHeaders: ['Content-Disposition', 'WWW-Authenticate'], 
+      credentials: true,
+      maxAge: 86400,
+    },
+  },
+  'strapi::poweredBy',
+  'strapi::query',
+  'strapi::body',
+  'strapi::session',
+  'strapi::favicon',
+  'strapi::public',
+];

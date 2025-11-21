@@ -1,0 +1,40 @@
+services:
+  strapi:
+    build: .
+    container_name: strapi
+    restart: unless-stopped
+    ports:
+      - '1337:1337'
+    volumes:
+      - ./:/app
+      - /app/node_modules
+    environment:
+      NODE_ENV: development
+      DATABASE_CLIENT: sqlite
+      DATABASE_FILENAME: .tmp/data.db
+      MEILISEARCH_HOST: http://meilisearch:7700
+      MEILISEARCH_API_KEY: KeJFywTSnfcuzrt8RkqjiP5-TIkKXJs-e1Mp1vxtifU
+    depends_on:
+      - meilisearch
+    networks:
+      - strapi-meilisearch-network
+
+  meilisearch:
+    image: getmeili/meilisearch:latest
+    container_name: meilisearch
+    restart: unless-stopped
+    ports:
+      - '7700:7700'
+    volumes:
+      - meilisearch_data:/meili_data
+    environment:
+      - MEILI_MASTER_KEY=KeJFywTSnfcuzrt8RkqjiP5-TIkKXJs-e1Mp1vxtifU
+    networks:
+      - strapi-meilisearch-network
+
+volumes:
+  meilisearch_data:
+
+networks:
+  strapi-meilisearch-network:
+    driver: bridge 

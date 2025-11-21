@@ -1,0 +1,23 @@
+{
+  "collectionName": "components_shared_seos",
+  "info": {
+    "displayName": "SEO",
+    "icon": "book",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "metaTitle": {
+      "type": "string",
+      "default": "Dalhousie Consulting Association",
+      "required": true,
+      "unique": true
+    },
+    "metaDescription": {
+      "type": "string",
+      "default": "Dalhousie Consulting Association, located at Dalhousie University, Halifax Nova Scotia Canada, owns this website",
+      "required": true,
+      "unique": true
+    }
+  }
+}
